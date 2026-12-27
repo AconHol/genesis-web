@@ -1,0 +1,21 @@
+{
+  "packets": 2110,
+  "pcmHash": "afca3efb22faeb66da6e75bfc8204ca81dfda0943b11ef4eb995f2e14f1b470b",
+  "messages": [
+    {
+      "state": "start",
+      "id": 1,
+      "frame": 0,
+      "pos": 0
+    },
+    {
+      "state": "end",
+      "id": 1,
+      "frame": 8640000,
+      "pos": 8640000
+    }
+  ],
+  "rate": 48000,
+  "browser": "159.0.8154.113",
+  "wasm": "1f591f7576e2b07481371032e0ce0538ec26de073df82b55eb257474a1b2655c"
+}

@@ -1,0 +1,116 @@
+{
+  "sha256": "8d48b8a56e59422e304f877781f9aac5b397aeb713e7cb06ac05a9202b1bae5d",
+  "rounds": 3,
+  "frames": {
+    "7848000": [
+      "22be3d188f27fc22aa10c4ba5af630ca1a63c8448bce7d0b1ef0ce6b2786e967",
+      "22be3d188f27fc22aa10c4ba5af630ca1a63c8448bce7d0b1ef0ce6b2786e967",
+      "22be3d188f27fc22aa10c4ba5af630ca1a63c8448bce7d0b1ef0ce6b2786e967"
+    ],
+    "7968000": [
+      "307e6ebfcdc0b0b818a80b01c343f3510a3b2bcc1895e744e7e50447f03b298c",
+      "ddb4488b73e003c1c5d304017bde1ac6ba3f22c20bc584baff5ea336a7003d13",
+      "2178ad83fc1c7f61e520f381fa5683c78ff8a707cbac491f9c4adbc7147af1bc"
+    ],
+    "8040000": [
+      "07fdb122ce737b7962052415379a9da2ccc1dbf62a33d74efb500dc7712c4b8e",
+      "07fdb122ce737b7962052415379a9da2ccc1dbf62a33d74efb500dc7712c4b8e",
+      "07fdb122ce737b7962052415379a9da2ccc1dbf62a33d74efb500dc7712c4b8e"
+    ],
+    "8112000": [
+      "205bb47ec3f29f7e5095f368bd370a08a16a2ace5ad5b9a897cac004efacc1b0",
+      "205bb47ec3f29f7e5095f368bd370a08a16a2ace5ad5b9a897cac004efacc1b0",
+      "205bb47ec3f29f7e5095f368bd370a08a16a2ace5ad5b9a897cac004efacc1b0"
+    ],
+    "8208000": [
+      "31ef64fb6cf75a086653c8d8d03e7cdae0c6f2b858cfa3ac91e761478de3c115",
+      "31ef64fb6cf75a086653c8d8d03e7cdae0c6f2b858cfa3ac91e761478de3c115",
+      "31ef64fb6cf75a086653c8d8d03e7cdae0c6f2b858cfa3ac91e761478de3c115"
+    ],
+    "8352000": [
+      "7d1adc7e774188136f8abe766d22a78b9a493a51ffe3195f3b0d71a283f3b3fa",
+      "7d1adc7e774188136f8abe766d22a78b9a493a51ffe3195f3b0d71a283f3b3fa",
+      "7d1adc7e774188136f8abe766d22a78b9a493a51ffe3195f3b0d71a283f3b3fa"
+    ]
+  },
+  "comparisons": [
+    {
+      "second": 174,
+      "round": 2,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 171,
+      "round": 2,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 169,
+      "round": 2,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 167.5,
+      "round": 2,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 166,
+      "round": 2,
+      "maxDelta": 1,
+      "channelsChanged": 5
+    },
+    {
+      "second": 163.5,
+      "round": 2,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 169,
+      "round": 3,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 163.5,
+      "round": 3,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 171,
+      "round": 3,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 166,
+      "round": 3,
+      "maxDelta": 1,
+      "channelsChanged": 5
+    },
+    {
+      "second": 174,
+      "round": 3,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    },
+    {
+      "second": 167.5,
+      "round": 3,
+      "maxDelta": 0,
+      "channelsChanged": 0
+    }
+  ],
+  "dimensions": [
+    1536,
+    720
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113"
+}

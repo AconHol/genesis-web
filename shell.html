@@ -1,0 +1,39 @@
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#010204;color:#fff7e4;font-family:"Microsoft YaHei",sans-serif}body{user-select:none}button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#ffd19c}select,button{border:0;background:none;padding:0}option{color:#ffe9d2;background:#080b0e}button:focus-visible,select:focus-visible{outline:1px solid #f6d3a4;outline-offset:4px}button:hover,select:hover{color:#ffce91}button:disabled{opacity:.51;cursor:wait}[hidden]{display:none!important}
+#film,#poster,#ending{position:fixed;inset:0;margin:auto}#film{width:min(100vw,213.3333vh);height:min(46.875vw,100vh);display:block}body.intro #film{width:100vw;height:100vh;object-fit:cover}
+#poster{background:radial-gradient(ellipse at 50% 31%,transparent 6%,#03080e40 42%,#010407a3 94%),linear-gradient(0deg,#020509dc,transparent 46%,#02040b14);transition:opacity .4s}
+#poster:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 26%,#04080e34 43%,#060a11d1 61%,transparent 91%)}
+.mono,select{font:12px "Cascadia Mono","Consolas",monospace;letter-spacing:.13em}
+nav,#start,#play,#full,#mute{display:flex;align-items:center}
+#poster #title{opacity:0;transform:translateY(7px);transition:transform 1.35s,opacity 1.2s}
+body.lit #poster #title{opacity:1;transform:none}
+#poster #word path{stroke-dasharray:310;stroke-dashoffset:310;transition:stroke-dashoffset 2s cubic-bezier(.2,.53,.19,1)}
+body.lit #poster #word path{stroke-dashoffset:0}
+#poster footer{position:absolute;bottom:4.5%;right:4vw;opacity:.65}
+#title,#finish{position:absolute;inset:49% 0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+#word{width:min(53vw,86vh);height:auto;overflow:visible;filter:drop-shadow(0px 1px 16px #03070d8a)}.cn{font:300 clamp(15px,2.2vh,30px) "Microsoft YaHei",sans-serif;color:#f5dbba;letter-spacing:.8em;display:flex;align-items:center;gap:1.3em;margin:3.05vh 0 0;padding-left:.8em}.cn:before,.cn:after{content:"";width:3.5em;height:1px;background:linear-gradient(90deg,transparent,#ce9e65ba)}.cn:after{transform:rotate(180deg);margin-left:-.8em}
+#start{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(0 1px 8px #000);color:#ffe5bc;transition:.4s}
+#start:hover{background:#ffbf7033;box-shadow:0 0 27px #ffbe5c33}
+#start svg{height:min(11vh,68px);width:auto}
+#ending{pointer-events:none;opacity:0;display:flex;flex-direction:column;justify-content:center;align-items:center}#ending #finish{inset:auto;height:auto}#ending #word{width:min(44vw,88vh)}#dock{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;padding:60px 4vw max(20px,3.2vh);background:linear-gradient(transparent,#02040bdf);transition:opacity .44s}#dock.hide{opacity:0;pointer-events:none}
+nav{gap:22px;font-size:12px}#track{display:block;width:100%;position:relative;height:21px;margin-bottom:9px;cursor:pointer;touch-action:none}
+#track:before,#progress,#fill{content:"";position:absolute;top:9px;left:0;height:2px;background:#fffcf142;width:100%}
+#progress{background:#ffd696;width:0}#fill{background:#fff5da33;width:0}#progress:after{content:"";width:8px;height:8px;position:absolute;right:-4px;top:-3px;background:#ffdfaf;border-radius:100%}
+.mark{background:#ffefc48f;position:absolute;top:7px;width:1px;height:6px}#stage{flex:1;letter-spacing:.25em;color:#e2cfba}#time{font:12px "Cascadia Mono",Consolas,monospace;color:#f5f3ee}
+#volume{width:75px;height:2px}#mute.off{opacity:.47}#mute.off .wave{display:none}
+@media(max-width:800px){#word{width:82vw}.mono,select{font-size:10px}.meta,#volume{display:none}nav{gap:13px}#time{font-size:11px}.details{gap:12px}#stage{letter-spacing:0}#credit{font-size:10px}}
+@media(max-height:500px){header{top:4vh}footer{bottom:4vh}#word{width:42vw}.cn{font-size:12px;margin-top:2.5vh}#start{top:83%}#credit{bottom:9%}}
+</style>
+<canvas id="film" aria-label="创生实时演出"></canvas>
+<section id="poster"><div id="title">
+<svg id="word" role="img" aria-label="GENESIS" width="660" height="78" viewBox="0 0 660 78" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter">
+<path d="M69 14A36 36 0 1 0 70 61V42H44M122 5H182M122 39H171M122 73H182M236 75V5L298 73V3M353 5H412M353 39H402M353 73H412M515 14C498-5 460 2 460 20C460 41 516 32 516 55C516 77 479 81 459 64M569 3V75M653 14C636-5 598 2 598 20C598 41 654 32 654 55C654 77 617 81 597 64"/>
+</svg><div class="cn"><svg aria-label="创生" role="img" viewBox="0 0 94 32" stroke="currentColor" stroke-width="1.55" fill="none" style="height:1.15em"><path d="M1 14L10 2L19 12M5 14H16V20Q16 23 11 21M5 14V26Q5 29 9 29H14Q18 29 18 25M22 6V23M29 2V27Q29 31 23 29M68 3Q67 10 62 15M66 9H91M77 1V29M65 19H89M62 29H93"/></svg></div></div>
+<button id="start" disabled aria-label="开始演出"><svg viewBox="-32 -32 64 64" width="54" fill="none" stroke="currentColor"><circle r="28" stroke-width=".92"/><circle r="24" stroke-width=".62" stroke-dasharray=".8 2"/><path d="M-4-8L9 0 -4 8Z" fill="currentColor"/></svg></button>
+<footer><select id="res" aria-label="输出分辨率"><option value="1280">1280 × 600</option><option value="1920" selected>1920 × 900</option><option value="2560">2560 × 1200</option><option value="3840">3840 × 1800</option></select></footer></section>
+<div id="ending"><div id="finish"></div></div>
+<section id="dock" hidden><div id="track" tabindex="0" role="slider" aria-label="演出时间" aria-valuemin="0" aria-valuemax="180"><span id="fill"></span><span id="progress"></span></div>
+<nav><button id="play" aria-label="暂停"><svg width="16" height="16" viewBox="0 0 16 16"><path id="pauseIcon" fill="currentColor" d="M2 1H6V15H2ZM10 1H14V15H10Z"/></svg></button>
+<span id="time">0:00 / 3:00</span><span id="stage"></span>
+<button id="mute" aria-label="静音"><svg width="21" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="wave" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><input type="range" aria-label="音量" id="volume" min="0" max="100" value="76"><span id="quality"></span>
+<button id="full" aria-label="全屏"><svg width="19" height="17" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7V1H7M13 1H19V7M19 11V17H13M7 17H1V11"/></svg></button></nav></section>

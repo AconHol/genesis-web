@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/web/
+/master.f32
+/*.png
+/*.json
+/dist/GENESIS-VII.html

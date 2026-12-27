@@ -1,0 +1,36 @@
+<!doctype html><html lang=zh-CN><meta charset=windows-1252><meta name=viewport content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#010204"><title>创生 · GENESIS Ⅷ</title>
+<meta name=description content="GENESIS VIII. A three-minute WebGPU demo with a real-time WebAssembly soundtrack.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='7' fill='%23060b10'/%3E%3Cpath fill='none' stroke='%23edc283' stroke-width='1.6' d='M0-13 11 6H-11ZM0 13-11-6H11Z'/%3E%3Ccircle r='4' fill='%237ffaea'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#010308}
+#bud{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#141821,#04060b 43%,#010207);z-index:2;transition:opacity .82s;pointer-events:none}
+#bud svg{width:min(36vmin,244px);animation:b 10s linear infinite;filter:drop-shadow(0 0 6px #eca14888)}
+#bud g{transform-origin:center;animation:b 2.8s cubic-bezier(.32,0,.25,1) infinite}
+#bud .ring{stroke-dasharray:302;stroke-dashoffset:295;transition:stroke-dashoffset .45s;stroke:#f6dbab;stroke-width:1}
+#bud:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#ffb2457a,transparent 6%);animation:rise 2s ease-in-out infinite alternate}
+@keyframes rise{to{opacity:.15;transform:scale(.43)}}
+@keyframes b{to{transform:rotate(1turn)}}
+#notice{position:fixed;top:8%;text-align:center;width:100%;color:#fee5bf;z-index:3}
+</style><body><div id=bud><svg viewBox="-80 -80 160 160" fill=none stroke="#edd1a2" stroke-width=".65"><path stroke="#a5d6ef" d="M0-58 50-29V29L0 58-50 29V-29ZM0-58 50 29H-50ZM0 58 50-29H-50Z" opacity=".37"/><path class="ring" id="ring" pathLength="302" d="M0-58 50-29V29L0 58-50 29V-29Z"/><g><path d="M0-30 28 12-21 21ZM0-30 0 9 28 12M0 9-21 21M0 30 21-21-28-12Z"/></g><path fill="#ffe4ac" d="M0-14Q1 0 9 0Q1 0 0 14Q-1 0-9 0Q-1 0 0-14"/></svg></div><div id=notice role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+function message(t){$('notice').hidden=!t;$('notice').textContent=t}
+function failure(e){message(e.message||String(e));console.error(e)}
+onunhandledrejection=e=>failure(e.reason);onerror=e=>failure(e);
+(async()=>{
+if(document.characterSet!=='windows-1252')throw Error('Serve this HTML as windows-1252 or open the original file offline.');
+const map='%%ABC%%',src='%%BLOB%%',a=new Uint8Array(%%SIZE%%);
+for(let i=0,k=0,b=0,s=0;i<src.length;){
+ let v=0;for(let j=0;j<4;j++)v=v*216+map.indexOf(src[i++]);
+ b+=v*(1<<s);s+=31;
+ while(s>=8){a[k++]=b;b=Math.floor(b/256);s-=8}
+}
+%%CODE%%
+let b=unpack(a,new Uint8Array(%%RAW%%)).buffer;
+let n=new DataView(b).getUint32(0,true);
+let [ui,js]=new TextDecoder().decode(b.slice(n+4)).split('\0');
+document.body.insertAdjacentHTML('beforeend',ui);
+document.body.className='intro';$('ring').style.strokeDashoffset=221;
+new Function('moduleW',js)(await WebAssembly.compile(b.slice(4,4+n)));
+})().catch(failure)
+</script>
